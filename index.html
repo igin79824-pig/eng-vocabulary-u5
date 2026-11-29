@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中英語（三）46個單字全方位互動練習網</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        .btn-press:active {
+            transform: scale(0.97);
+        }
+        /* 自訂滾動條 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- 頂部固定導覽與統計列 -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- 品牌標題 -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">國中英語（三）單字互動特訓</h1>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">全 46 詞</span>
+                        </div>
+                        <p class="text-xs text-slate-500">交通工具・問路指引・休閒活動・字彙解析</p>
+                    </div>
+                </div>
+
+                <!-- 統計數據與單字總覽按鈕 -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-800">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>已精熟：<strong id="stat-mastered" class="text-emerald-950">0</strong> / 46</span>
+                    </div>
+
+                    <button onclick="openDrawer('mistakes')" class="btn-press flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-700 transition">
+                        <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        <span>錯題本</span>
+                        <span id="stat-mistakes" class="px-1.5 py-0.2 bg-rose-600 text-white text-[11px] rounded-full">0</span>
+                    </button>
+
+                    <button onclick="openDrawer('all')" class="btn-press flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                        <span>46字總覽與解析</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 四大練習模式分頁籤 -->
+            <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-2.5 border-t border-slate-100">
+                <button onclick="switchTab('mc')" id="tab-mc" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-indigo-600 text-white shadow-xs">
+                    <span>1. 選擇題測驗</span>
+                </button>
+                <button onclick="switchTab('spell')" id="tab-spell" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <span>2. 單字填空題</span>
+                </button>
+                <button onclick="switchTab('phrase')" id="tab-phrase" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <span>3. 片語與文法</span>
+                </button>
+                <button onclick="switchTab('match')" id="tab-match" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <span>4. 配對挑戰</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 全域通知氣泡 -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 主學習內容區 -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ============================================================ -->
+        <!-- 模組 1：選擇題 (Multiple Choice)                              -->
+        <!-- ============================================================ -->
+        <section id="view-mc" class="fade-in">
+            <!-- 出題設定面板 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-400 mr-1">出題模式：</span>
+                    <button onclick="setMcMode('en2zh')" id="mc-mode-en2zh" class="mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">英選中</button>
+                    <button onclick="setMcMode('zh2en')" id="mc-mode-zh2en" class="mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">中選英</button>
+                    <button onclick="setMcMode('audio')" id="mc-mode-audio" class="mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                        聽力辨音選義
+                    </button>
+                    <button onclick="setMcMode('mistakes')" id="mc-mode-mistakes" class="mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 transition">只練錯題</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-400">題數：</span>
+                    <select id="mc-count" onchange="initMcQuiz()" class="bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="10">10 題</option>
+                        <option value="20">20 題</option>
+                        <option value="46">全部 46 題</option>
+                    </select>
+                    <button onclick="initMcQuiz()" class="btn-press px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">重新出題</button>
+                </div>
+            </div>
+
+            <!-- 選擇題主卡片 -->
+            <div id="mc-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-3xl mx-auto"></div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 模組 2：單字填空題 (Spelling & Cloze Fill-in)                 -->
+        <!-- ============================================================ -->
+        <section id="view-spell" class="hidden fade-in">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-400 mr-1">填空類型：</span>
+                    <button onclick="setSpellMode('cloze')" id="spell-mode-cloze" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">例句挖空填空</button>
+                    <button onclick="setSpellMode('zh2en')" id="spell-mode-zh2en" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">看中文拼寫單字</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <select id="spell-scope" onchange="initSpellQuiz()" class="bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="all">題庫：全部 46 詞</option>
+                        <option value="star">題庫：星號重點字 (*)</option>
+                        <option value="mistakes">題庫：只練錯題</option>
+                    </select>
+                    <button onclick="initSpellQuiz()" class="btn-press px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">重洗題庫</button>
+                </div>
+            </div>
+
+            <!-- 單字填空主卡片 -->
+            <div id="spell-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-3xl mx-auto"></div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 模組 3：片語與文法特訓 (Phrases & Grammar)                   -->
+        <!-- ============================================================ -->
+        <section id="view-phrase" class="hidden fade-in">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="setPhraseSubMode('scramble')" id="phrase-sub-scramble" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition">
+                        a) 片語與句型重組造句
+                    </button>
+                    <button onclick="setPhraseSubMode('grammar')" id="phrase-sub-grammar" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        b) 課本解析與情境應用測驗
+                    </button>
+                </div>
+                <span id="phrase-progress-text" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">第 1 題</span>
+            </div>
+
+            <!-- 片語練習主卡片 -->
+            <div id="phrase-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-3xl mx-auto"></div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 模組 4：配對挑戰 (Matching Game)                             -->
+        <!-- ============================================================ -->
+        <section id="view-match" class="hidden fade-in">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="setMatchMode('connect')" id="match-mode-connect" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition">
+                        a) 雙欄連線消消樂 (6組)
+                    </button>
+                    <button onclick="setMatchMode('memory')" id="match-mode-memory" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        b) 翻牌記憶配對 (4×3)
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-4 text-xs sm:text-sm font-bold">
+                    <span class="text-indigo-600">時間：<span id="match-timer">00:00</span></span>
+                    <span class="text-amber-600">連擊：<span id="match-combo">0</span></span>
+                    <button onclick="initMatchGame()" class="btn-press px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                        開新局
+                    </button>
+                </div>
+            </div>
+
+            <!-- 配對遊戲主舞台 -->
+            <div id="match-stage" class="max-w-4xl mx-auto"></div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- 46字總覽、課本解析與錯題本側邊抽屜 (Drawer Modal)              -->
+    <!-- ============================================================ -->
+    <div id="vocab-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex justify-end">
+        <div class="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col overflow-hidden fade-in">
+            <!-- 抽屜標題列 -->
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h2 class="text-lg font-extrabold">46 個核心單字總覽與課本解析</h2>
+                    <p class="text-xs text-slate-300 mt-0.5">點擊喇叭聆聽發音，點擊書籤可手動加入或移除錯題本</p>
+                </div>
+                <button onclick="closeDrawer()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- 搜尋與篩選列 -->
+            <div class="p-4 bg-slate-50 border-b border-slate-200 space-y-3 shrink-0">
+                <div class="relative">
+                    <input type="text" id="drawer-search" oninput="renderDrawerList()" placeholder="搜尋英文單字、中文釋義或編號 (如: metro, 捷運, 15)..."
+                        class="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setDrawerFilter('all')" id="df-all" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">全部 (46)</button>
+                    <button onclick="setDrawerFilter('star')" id="df-star" class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">星號重點字 (*)</button>
+                    <button onclick="setDrawerFilter('mistakes')" id="df-mistakes" class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-rose-600 hover:bg-rose-50">錯題本 (<span id="df-mistake-count">0</span>)</button>
+                    <button onclick="setDrawerFilter('notes')" id="df-notes" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200">課本發音與字彙解析</button>
+                </div>
+            </div>
+
+            <!-- 抽屜內容捲動區 -->
+            <div id="drawer-content" class="p-4 overflow-y-auto flex-grow space-y-2.5"></div>
+
+            <!-- 抽屜底部操作列 -->
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs shrink-0">
+                <button onclick="resetProgressData()" class="text-slate-400 hover:text-rose-600 underline">重設精熟與錯題紀錄</button>
+                <button onclick="closeDrawer()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold">關閉視窗</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- JavaScript 核心邏輯與完整 46 題庫資料                         -->
+    <!-- ============================================================ -->
+    <script>
+        // 1. 完整 46 個單字與片語資料庫 (一字不漏)
+        const VOCAB_DATA = [
+            { id: 1, star: true, word: "metro", kk: "[`mɛtro]", pos: "(n.)", zh: "捷運", example: "They usually go to the hospital by metro.", exampleZh: "他們通常搭捷運去醫院。", cloze: "They usually go to the hospital by ______." },
+            { id: 2, star: true, word: "lost", kk: "[lɔst]", pos: "(adj.)", zh: "迷路的", example: "Excuse me. I am lost. Where is the train station?", exampleZh: "不好意思，我迷路了。火車站在哪裡？", cloze: "Excuse me. I am ______. Where is the train station?" },
+            { id: 3, star: true, word: "map", kk: "[mæp]", pos: "(n.)", zh: "地圖", example: "Let's look at the map on my phone.", exampleZh: "我們來看一下我手機上的地圖吧。", cloze: "Let's look at the ______ on my phone." },
+            { id: 4, star: true, word: "ask", kk: "[æsk]", pos: "(v.)", zh: "請求；詢問", example: "You can ask the police officer for help.", exampleZh: "你可以向那位警察尋求協助。", cloze: "You can ______ the police officer for help." },
+            { id: 5, star: true, word: "Excuse me.", kk: "[ɪk`skjuz ˏmi]", pos: "(phr.)", zh: "（對不起）請問…。", example: "Excuse me. How can I get to the bank?", exampleZh: "不好意思請問一下，我該怎麼去銀行？", cloze: "______ How can I get to the bank?" },
+            { id: 6, star: true, word: "straight", kk: "[stret]", pos: "(adv./adj.)", zh: "直地；直的", example: "Go straight down this road for two blocks.", exampleZh: "沿著這條路直走兩個街區。", cloze: "Go ______ down this road for two blocks." },
+            { id: 7, star: true, word: "turn left", kk: "[ˏtɝn `lɛft]", pos: "(phr.)", zh: "向左轉", example: "Walk to the corner and turn left.", exampleZh: "走到轉角處然後向左轉。", cloze: "Walk to the corner and ______." },
+            { id: 8, star: true, word: "along", kk: "[ə`lɔŋ]", pos: "(prep.)", zh: "沿著", example: "We like to walk along the river after dinner.", exampleZh: "我們晚餐後喜歡沿著河邊散步。", cloze: "We like to walk ______ the river after dinner." },
+            { id: 9, star: true, word: "block", kk: "[blɑk]", pos: "(n.)", zh: "街區", example: "The supermarket is three blocks away from here.", exampleZh: "那間超市距離這裡三個街區遠。", cloze: "The supermarket is three ______s away from here." },
+            { id: 10, star: true, word: "corner", kk: "[`kɔrnɚ]", pos: "(n.)", zh: "轉角；角落", example: "There is a coffee shop on the corner.", exampleZh: "在轉角處有一間咖啡店。", cloze: "There is a coffee shop on the ______." },
+            { id: 11, star: true, word: "across from", kk: "[ə`krɔs frəm]", pos: "(phr.)", zh: "在…的對面", example: "The post office is across from the park.", exampleZh: "郵局就在公園的對面。", cloze: "The post office is ______ the park." },
+            { id: 12, star: false, word: "supermarket", kk: "[`supɚˏmɑrkɪt]", pos: "(n.)", zh: "超市", example: "Mom buys fresh fruit at the supermarket.", exampleZh: "媽媽在超市買新鮮水果。", cloze: "Mom buys fresh fruit at the ______." },
+            { id: 13, star: true, word: "ground", kk: "[graʊnd]", pos: "(n.)", zh: "地面", example: "Many yellow leaves are on the ground in autumn.", exampleZh: "秋天時地面上有許多黃葉。", cloze: "Many yellow leaves are on the ______ in autumn." },
+            { id: 14, star: false, word: "sir", kk: "[sɝ]", pos: "(n.)", zh: "先生", example: "May I help you, sir?", exampleZh: "先生，請問有什麼我可以幫您的嗎？", cloze: "May I help you, ______?" },
+            { id: 15, star: false, word: "on foot", kk: "[ɑn `fʊt]", pos: "(phr.)", zh: "步行", example: "My school is near my home, so I go there on foot.", exampleZh: "我的學校離家很近，所以我步行去上學。", cloze: "My school is near my home, so I go there ______." },
+            { id: 16, star: true, word: "ship", kk: "[ʃɪp]", pos: "(n.)", zh: "輪船", example: "They went to Penghu by ship last summer.", exampleZh: "他們去年夏天搭輪船去澎湖。", cloze: "They went to Penghu by ______ last summer." },
+            { id: 17, star: true, word: "taxi", kk: "[`tæksɪ]", pos: "(n.)", zh: "計程車", example: "It is raining heavily. Let's take a taxi home.", exampleZh: "雨下得很大，我們搭計程車回家吧。", cloze: "It is raining heavily. Let's take a ______ home." },
+            { id: 18, star: true, word: "bike", kk: "[baɪk]", pos: "(n.)", zh: "單車 (= bicycle)", example: "Can you ride a bike to the library?", exampleZh: "你可以騎單車去圖書館嗎？", cloze: "Can you ride a ______ to the library?" },
+            { id: 19, star: true, word: "motorcycle", kk: "[`motɚˏsaɪk!]", pos: "(n.)", zh: "機車；摩托車", example: "My uncle rides a heavy motorcycle on weekends.", exampleZh: "我叔叔週末會騎重型機車。", cloze: "My uncle rides a heavy ______ on weekends." },
+            { id: 20, star: true, word: "scooter", kk: "[`skutɚ]", pos: "(n.)", zh: "機車", example: "My brother rides a scooter to work every day.", exampleZh: "我哥哥每天騎機車上班。", cloze: "My brother rides a ______ to work every day." },
+            { id: 21, star: true, word: "bank", kk: "[bæŋk]", pos: "(n.)", zh: "銀行；河岸", example: "I need to go to the bank to get some money.", exampleZh: "我需要去銀行領一些錢。", cloze: "I need to go to the ______ to get some money." },
+            { id: 22, star: true, word: "fire station", kk: "[faɪr `steʃən]", pos: "(n.)", zh: "消防局", example: "The fire station is next to the hospital.", exampleZh: "消防局就在醫院旁邊。", cloze: "The ______ is next to the hospital." },
+            { id: 23, star: false, word: "toy", kk: "[tɔɪ]", pos: "(n.)", zh: "玩具", example: "The little boy got a new toy car for his birthday.", exampleZh: "那個小男孩生日時得到一輛新玩具車。", cloze: "The little boy got a new ______ car for his birthday." },
+            { id: 24, star: true, word: "post office", kk: "[`post ˏɔfɪs]", pos: "(n.)", zh: "郵局", example: "She went to the post office to send a letter.", exampleZh: "她去郵局寄一封信。", cloze: "She went to the ______ to send a letter." },
+            { id: 25, star: false, word: "hospital", kk: "[`hɑspɪt!]", pos: "(n.)", zh: "醫院", example: "His father works as a doctor in a big hospital.", exampleZh: "他的爸爸在一間大醫院當醫生。", cloze: "His father works as a doctor in a big ______." },
+            { id: 26, star: true, word: "pool", kk: "[pul]", pos: "(n.)", zh: "水池", example: "The kids are swimming happily in the pool.", exampleZh: "孩子們正在游泳池裡開心地游泳。", cloze: "The kids are swimming happily in the ______." },
+            { id: 27, star: true, word: "go jogging", kk: "[go `dʒɑgɪŋ]", pos: "(phr.)", zh: "慢跑", example: "My parents go jogging in the park every morning.", exampleZh: "我父母每天早上都會去公園慢跑。", cloze: "My parents ______ in the park every morning." },
+            { id: 28, star: true, word: "go sailing", kk: "[go `selɪŋ]", pos: "(phr.)", zh: "玩帆船；航行", example: "We plan to go sailing on the sea this Sunday.", exampleZh: "我們計畫這個星期天要去海上玩帆船。", cloze: "We plan to ______ on the sea this Sunday." },
+            { id: 29, star: true, word: "go surfing", kk: "[go `sɝfɪŋ]", pos: "(phr.)", zh: "衝浪", example: "Many young people love to go surfing in Kenting.", exampleZh: "許多年輕人喜歡去墾丁衝浪。", cloze: "Many young people love to ______ in Kenting." },
+            { id: 30, star: true, word: "hit", kk: "[hɪt]", pos: "(v./n.)", zh: "碰撞；打擊", example: "Be careful! A car almost hit you just now.", exampleZh: "小心！剛才一輛車差點撞到你。", cloze: "Be careful! A car almost ______ you just now." },
+            { id: 31, star: false, word: "sound", kk: "[saʊnd]", pos: "(n.)", zh: "聲音", example: "Did you hear a strange sound outside the door?", exampleZh: "你有聽到門外傳來奇怪的聲音嗎？", cloze: "Did you hear a strange ______ outside the door?" },
+            { id: 32, star: false, word: "bell", kk: "[bɛl]", pos: "(n.)", zh: "鐘；鈴", example: "When the bell rings, students go back to the classroom.", exampleZh: "當鐘聲響起時，學生們回到教室。", cloze: "When the ______ rings, students go back to the classroom." },
+            { id: 33, star: false, word: "experience", kk: "[ɪk`spɪrɪəns]", pos: "(n./v.)", zh: "經歷；經驗", example: "Visiting Japan was a great experience for me.", exampleZh: "造訪日本對我來說是一次很棒的經歷。", cloze: "Visiting Japan was a great ______ for me." },
+            { id: 34, star: true, word: "wonderful", kk: "[`wʌndɚfəl]", pos: "(adj.)", zh: "美好的", example: "We had a wonderful time at the beach party.", exampleZh: "我們在海灘派對度過了美好的時光。", cloze: "We had a ______ time at the beach party." },
+            { id: 35, star: false, word: "take", kk: "[tek]", pos: "(v.)", zh: "搭乘（交通工具）", example: "I usually take the bus to school.", exampleZh: "我通常搭公車去上學。", cloze: "I usually ______ the bus to school." },
+            { id: 36, star: false, word: "by", kk: "[baɪ]", pos: "(prep.)", zh: "搭乘；藉由…方式", example: "Mr. Wang goes to Kaohsiung by high-speed rail.", exampleZh: "王先生搭高鐵去高雄。", cloze: "Mr. Wang goes to Kaohsiung ______ high-speed rail." },
+            { id: 37, star: false, word: "get off", kk: "[ˏgɛt `ɔf]", pos: "(phr.)", zh: "下（車、飛機等）", example: "Don't forget to take your bag when you get off the bus.", exampleZh: "你下公車時別忘了拿你的包包。", cloze: "Don't forget to take your bag when you ______ the bus." },
+            { id: 38, star: false, word: "get", kk: "[gɛt]", pos: "(v.)", zh: "到達", example: "How do I get to the museum from here?", exampleZh: "我從這裡要怎麼到達博物館？", cloze: "How do I ______ to the museum from here?" },
+            { id: 39, star: false, word: "right", kk: "[raɪt]", pos: "(n./adj./adv.)", zh: "右邊（的）", example: "Turn right at the second block, and you will see it.", exampleZh: "在第二個街區向右轉，你就會看到它了。", cloze: "Turn ______ at the second block, and you will see it." },
+            { id: 40, star: false, word: "fly", kk: "[flaɪ]", pos: "(v.)", zh: "飛行；駕駛", example: "My cousin wants to fly a plane in the future.", exampleZh: "我表哥未來想要駕駛飛機。", cloze: "My cousin wants to ______ a plane in the future." },
+            { id: 41, star: false, word: "bus stop", kk: "[`bʌs ˏstɑp]", pos: "(n.)", zh: "公車站", example: "Many students are waiting at the bus stop.", exampleZh: "許多學生正在公車站等車。", cloze: "Many students are waiting at the ______." },
+            { id: 42, star: true, word: "go biking", kk: "[go `baɪkɪŋ]", pos: "(phr.)", zh: "騎單車", example: "Let's go biking along the river bank this afternoon.", exampleZh: "我們今天下午沿著河岸騎單車吧。", cloze: "Let's ______ along the river bank this afternoon." },
+            { id: 43, star: true, word: "go shopping", kk: "[go `ʃɑpɪŋ]", pos: "(phr.)", zh: "購物", example: "My sister likes to go shopping at the department store.", exampleZh: "我姊姊喜歡去百貨公司購物。", cloze: "My sister likes to ______ at the department store." },
+            { id: 44, star: false, word: "play", kk: "[ple]", pos: "(n.)", zh: "戲劇", example: "We watched an interesting play at the theater.", exampleZh: "我們在劇院看了一齣有趣的戲劇。", cloze: "We watched an interesting ______ at the theater." },
+            { id: 45, star: false, word: "around", kk: "[ə`raʊnd]", pos: "(adv.)", zh: "大約", example: "It takes around twenty minutes to walk there.", exampleZh: "走路到那裡大約需要二十分鐘。", cloze: "It takes ______ twenty minutes to walk there." },
+            { id: 46, star: false, word: "go sightseeing", kk: "[go `saɪtˏsiɪŋ]", pos: "(phr.)", zh: "觀光；遊覽", example: "Tourists love to go sightseeing in Tainan.", exampleZh: "觀光客喜歡在台南觀光遊覽。", cloze: "Tourists love to ______ in Tainan." }
+        ];
+
+        // 2. 片語重組題庫
+        const SCRAMBLE_DATA = [
+            { zh: "（對不起）請問，郵局在哪裡？", en: "Excuse me. Where is the post office?", words: ["Excuse me.", "Where", "is", "the", "post office?"] },
+            { zh: "沿著這條街直走然後向左轉。", en: "Go straight along this street and turn left.", words: ["Go straight", "along", "this street", "and", "turn left."] },
+            { zh: "銀行就在消防局的對面。", en: "The bank is across from the fire station.", words: ["The bank", "is", "across from", "the", "fire station."] },
+            { zh: "他們通常搭捷運去醫院。", en: "They usually go to the hospital by metro.", words: ["They", "usually", "go to", "the hospital", "by metro."] },
+            { zh: "我哥哥每天騎機車上班。", en: "My brother rides a scooter to work every day.", words: ["My brother", "rides a scooter", "to work", "every day."] },
+            { zh: "因為學校很近，所以我步行上學。", en: "I go to school on foot because it is near.", words: ["I", "go to school", "on foot", "because", "it is near."] },
+            { zh: "我們週末喜歡去公園慢跑。", en: "We like to go jogging in the park on weekends.", words: ["We", "like to", "go jogging", "in the park", "on weekends."] },
+            { zh: "別忘了在下一站公車站下車。", en: "Don't forget to get off at the next bus stop.", words: ["Don't forget", "to", "get off", "at the next", "bus stop."] },
+            { zh: "許多遊客喜歡在台南觀光遊覽。", en: "Many tourists love to go sightseeing in Tainan.", words: ["Many tourists", "love to", "go sightseeing", "in Tainan."] },
+            { zh: "我們今天下午去河岸騎單車吧。", en: "Let's go biking along the river bank this afternoon.", words: ["Let's", "go biking", "along", "the river bank", "this afternoon."] }
+        ];
+
+        // 3. 課本解析與文法應用測驗題庫
+        const GRAMMAR_DATA = [
+            {
+                q: "My brother usually goes to work ______ scooter, but today he ______ the metro.",
+                options: ["by ; took", "on ; by", "ride ; take", "by ; by"],
+                ans: 0,
+                explain: "【課本字彙解析】「by + 交通工具」為介系詞片語（不加 a/the），放句尾表示方式（by scooter）；第二格缺動詞，故用「take + the + 交通工具」（took the metro）。"
+            },
+            {
+                q: "A: How do you go to school every day?  B: My home is right next to the school, so I go ______.",
+                options: ["by foot", "on foot", "by a foot", "on feet"],
+                ans: 1,
+                explain: "【課本核心片語】「步行」的固定英文片語是 on foot（不可用 by foot 或複數 feet）。"
+            },
+            {
+                q: "In Taiwan, people usually ride a ______ to work because it is smaller and you put your legs in front of you.",
+                options: ["ship", "scooter", "fire station", "metro"],
+                ans: 1,
+                explain: "【課本字彙解析】motorcycle 與 scooter 中文都翻成「機車」，但 motorcycle 指重型機車，scooter 則是台灣常見、駕駛時雙腿置於前方的速克達小型機車。"
+            },
+            {
+                q: "Walk straight ______ First Street for two blocks, and the bank is ______ the corner.",
+                options: ["along ; on", "across ; in", "right ; from", "around ; at"],
+                ans: 0,
+                explain: "【問路介系詞】「沿著」街道直走用介系詞 along；「在轉角處」常用 on the corner 或 at the corner。"
+            },
+            {
+                q: "It is very sunny and windy today. Let's ______ at the beach!",
+                options: ["go sail", "go to sailing", "go sailing", "going sail"],
+                ans: 2,
+                explain: "【重點文法：go + V-ing】表示從事戶外休閒活動時，使用「go + 動名詞 (V-ing)」，如 go sailing (玩帆船)、go surfing (衝浪)、go jogging (慢跑)。"
+            },
+            {
+                q: "Look at the word 'straight'. Which letters are silent (不發音)?",
+                options: ["st", "ai", "gh", "ht"],
+                ans: 2,
+                explain: "【課本發音研究所】straight [stret] 中的字母組合「gh」不發音！"
+            },
+            {
+                q: "The supermarket is ______ the post office. You just need to cross the street.",
+                options: ["on foot", "across from", "turn left", "get off"],
+                ans: 1,
+                explain: "【核心方位片語】across from 意為「在…的對面」，符合後半句「你只需要過馬路就到了」的語意。"
+            },
+            {
+                q: "Excuse me, sir. Where should I ______ the bus to get to the hospital?",
+                options: ["get off", "turn right", "go biking", "go shopping"],
+                ans: 0,
+                explain: "【核心動詞片語】get off 意為「下（車、飛機等）」，get off the bus 即為「下公車」。"
+            }
+        ];
+
+        // 4. 全域狀態管理 (支援 localStorage)
+        let state = {
+            mastered: JSON.parse(localStorage.getItem('jh3_mastered') || '[]'),
+            mistakes: JSON.parse(localStorage.getItem('jh3_mistakes') || '[]'),
+            activeTab: 'mc',
+            // 選擇題狀態
+            mcMode: 'en2zh',
+            mcQuestions: [],
+            mcIndex: 0,
+            mcScore: 0,
+            mcAnswered: false,
+            // 填空題狀態
+            spellMode: 'cloze',
+            spellQuestions: [],
+            spellIndex: 0,
+            spellHintCount: 0,
+            spellAnswered: false,
+            // 片語題狀態
+            phraseSubMode: 'scramble',
+            scrambleIndex: 0,
+            scrambleSelected: [],
+            scramblePool: [],
+            scrambleAnswered: false,
+            grammarIndex: 0,
+            grammarAnswered: false,
+            // 配對遊戲狀態
+            matchMode: 'connect',
+            matchTimer: null,
+            matchSeconds: 0,
+            matchCombo: 0,
+            selectedLeft: null,
+            selectedRight: null,
+            matchedIds: [],
+            memoryCards: [],
+            memoryFlipped: [],
+            memoryLock: false,
+            // 抽屜篩選
+            drawerFilter: 'all'
+        };
+
+        // 保存進度至 localStorage
+        function saveState() {
+            localStorage.setItem('jh3_mastered', JSON.stringify(state.mastered));
+            localStorage.setItem('jh3_mistakes', JSON.stringify(state.mistakes));
+            updateHeaderStats();
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('stat-mastered').textContent = state.mastered.length;
+            document.getElementById('stat-mistakes').textContent = state.mistakes.length;
+            const dfCount = document.getElementById('df-mistake-count');
+            if (dfCount) dfCount.textContent = state.mistakes.length;
+        }
+
+        function markMastered(id) {
+            if (!state.mastered.includes(id)) {
+                state.mastered.push(id);
+                saveState();
+            }
+        }
+
+        function addMistake(id) {
+            if (!state.mistakes.includes(id)) {
+                state.mistakes.push(id);
+                saveState();
+            }
+        }
+
+        function toggleMistake(id) {
+            const idx = state.mistakes.indexOf(id);
+            if (idx > -1) {
+                state.mistakes.splice(idx, 1);
+                showToast('已從錯題本移除', 'slate');
+            } else {
+                state.mistakes.push(id);
+                showToast('已加入錯題本', 'rose');
+            }
+            saveState();
+            renderDrawerList();
+        }
+
+        // Web Speech API 發音功能
+        function speakWord(text, rate = 0.92) {
+            if (!('speechSynthesis' in window)) {
+                showToast('您的瀏覽器不支援語音朗讀功能', 'rose');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            // 去除括號補充說明如 (= bicycle)
+            const cleanText = text.replace(/\(.*?\)/g, '').trim();
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'en-US';
+            utter.rate = rate;
+            window.speechSynthesis.speak(utter);
+        }
+
+        // Toast 提示訊息
+        function showToast(msg, color = 'indigo') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            const colors = {
+                indigo: 'bg-indigo-600 text-white',
+                emerald: 'bg-emerald-600 text-white',
+                rose: 'bg-rose-600 text-white',
+                slate: 'bg-slate-800 text-white'
+            };
+            el.className = `${colors[color] || colors.indigo} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold fade-in`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s';
+                setTimeout(() => el.remove(), 300);
+            }, 2200);
+        }
+
+        // 陣列洗牌工具
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // 切換四大主分頁
+        function switchTab(tab) {
+            state.activeTab = tab;
+            ['mc', 'spell', 'phrase', 'match'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    view.classList.remove('hidden');
+                    btn.className = 'tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-indigo-600 text-white shadow-xs';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+                }
+            });
+
+            if (tab === 'mc' && state.mcQuestions.length === 0) initMcQuiz();
+            if (tab === 'spell' && state.spellQuestions.length === 0) initSpellQuiz();
+            if (tab === 'phrase') renderPhraseView();
+            if (tab === 'match') initMatchGame();
+        }
+
+        // ============================================================
+        // 模組 1：選擇題邏輯
+        // ============================================================
+        function setMcMode(mode) {
+            state.mcMode = mode;
+            ['en2zh', 'zh2en', 'audio', 'mistakes'].forEach(m => {
+                const btn = document.getElementById(`mc-mode-${m}`);
+                if (m === mode) {
+                    btn.className = m === 'mistakes'
+                        ? 'mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white transition'
+                        : 'mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition';
+                } else {
+                    btn.className = m === 'mistakes'
+                        ? 'mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 transition'
+                        : 'mc-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                }
+            });
+            initMcQuiz();
+        }
+
+        function initMcQuiz() {
+            let pool = [...VOCAB_DATA];
+            if (state.mcMode === 'mistakes') {
+                pool = VOCAB_DATA.filter(v => state.mistakes.includes(v.id));
+                if (pool.length === 0) {
+                    document.getElementById('mc-card').innerHTML = `
+                        <div class="text-center py-10">
+                            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-black">✓</div>
+                            <h3 class="text-lg font-extrabold text-slate-800">太棒了！目前錯題本是空的</h3>
+                            <p class="text-sm text-slate-500 mt-1 mb-5">您可以先切換到「英選中」或「聽力辨音」進行測驗。</p>
+                            <button onclick="setMcMode('en2zh')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold">開始全範圍測驗</button>
+                        </div>`;
+                    return;
+                }
+            }
+
+            const count = parseInt(document.getElementById('mc-count').value, 10);
+            const selected = shuffle(pool).slice(0, Math.min(count, pool.length));
+
+            state.mcQuestions = selected.map(target => {
+                const distractors = shuffle(VOCAB_DATA.filter(v => v.id !== target.id)).slice(0, 3);
+                const options = shuffle([target, ...distractors]);
+                return { target, options };
+            });
+            state.mcIndex = 0;
+            state.mcScore = 0;
+            state.mcAnswered = false;
+            renderMcQuestion();
+        }
+
+        function renderMcQuestion() {
+            const card = document.getElementById('mc-card');
+            if (state.mcIndex >= state.mcQuestions.length) {
+                const total = state.mcQuestions.length;
+                const pct = Math.round((state.mcScore / total) * 100);
+                card.innerHTML = `
+                    <div class="text-center py-6 fade-in">
+                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-indigo-50 text-indigo-600 text-2xl font-black mb-4 border-4 border-indigo-100">${pct}%</div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">本回合測驗完成！</h3>
+                        <p class="text-slate-600 mt-2">共 <strong class="text-slate-900">${total}</strong> 題，答對 <strong class="text-emerald-600">${state.mcScore}</strong> 題</p>
+                        <div class="mt-6 flex flex-wrap justify-center gap-3">
+                            <button onclick="initMcQuiz()" class="btn-press px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm">再測驗一回合</button>
+                            <button onclick="openDrawer('mistakes')" class="btn-press px-6 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm">檢視錯題本 (${state.mistakes.length})</button>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            const qObj = state.mcQuestions[state.mcIndex];
+            const t = qObj.target;
+            const isZhPrompt = state.mcMode === 'zh2en';
+            const isAudioPrompt = state.mcMode === 'audio';
+
+            if (isAudioPrompt && !state.mcAnswered) {
+                setTimeout(() => speakWord(t.word), 200);
+            }
+
+            let promptHTML = '';
+            if (isAudioPrompt) {
+                promptHTML = `
+                    <div class="flex flex-col items-center py-4">
+                        <button onclick="speakWord('${t.word.replace(/'/g, "\\'")}')" class="btn-press w-20 h-20 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg transition mb-3">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                        </button>
+                        <p class="text-xs font-bold text-slate-500">點擊喇叭重聽發音，選出正確的中文意思</p>
+                    </div>`;
+            } else if (isZhPrompt) {
+                promptHTML = `
+                    <div class="text-center py-3">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold mb-2">${t.pos}</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">${t.zh}</h2>
+                    </div>`;
+            } else {
+                promptHTML = `
+                    <div class="text-center py-3">
+                        <div class="inline-flex items-center gap-2 mb-1">
+                            ${t.star ? '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">*重點字</span>' : ''}
+                            <span class="text-xs font-bold text-slate-400">#${t.id}</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-3">
+                            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">${t.word}</h2>
+                            <button onclick="speakWord('${t.word.replace(/'/g, "\\'")}')" class="btn-press p-2.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition" title="聽發音">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                            </button>
+                        </div>
+                        <p class="text-sm font-medium text-slate-400 mt-1">${t.kk} ${t.pos}</p>
+                    </div>`;
+            }
+
+            const optionsHTML = qObj.options.map((opt, idx) => {
+                const label = isZhPrompt ? `${opt.word} ${opt.kk}` : `${opt.pos} ${opt.zh}`;
+                return `
+                    <button id="mc-opt-${idx}" onclick="submitMcAnswer(${idx})"
+                        class="btn-press w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-center justify-between group">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-600 font-extrabold text-xs flex items-center justify-center transition">${idx + 1}</span>
+                            <span class="font-bold text-slate-800 text-base">${label}</span>
+                        </div>
+                        <span class="status-icon text-sm font-bold"></span>
+                    </button>`;
+            }).join('');
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-4 pb-3 border-b border-slate-100">
+                    <span>第 ${state.mcIndex + 1} / ${state.mcQuestions.length} 題 (可按鍵盤 1~4 作答)</span>
+                    <span class="text-indigo-600">得分：${state.mcScore}</span>
+                </div>
+                ${promptHTML}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+                    ${optionsHTML}
+                </div>
+                <div id="mc-feedback" class="hidden mt-5 p-4 rounded-2xl border"></div>
+            `;
+        }
+
+        function submitMcAnswer(idx) {
+            if (state.mcAnswered) return;
+            state.mcAnswered = true;
+
+            const qObj = state.mcQuestions[state.mcIndex];
+            const chosen = qObj.options[idx];
+            const target = qObj.target;
+            const isCorrect = chosen.id === target.id;
+
+            speakWord(target.word);
+
+            qObj.options.forEach((opt, i) => {
+                const btn = document.getElementById(`mc-opt-${i}`);
+                btn.disabled = true;
+                if (opt.id === target.id) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 flex items-center justify-between';
+                    btn.querySelector('.status-icon').innerHTML = '<span class="text-emerald-600">✓ 正確</span>';
+                } else if (i === idx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 flex items-center justify-between animate-shake';
+                    btn.querySelector('.status-icon').innerHTML = '<span class="text-rose-600">✕ 錯誤</span>';
+                } else {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-slate-100 opacity-50 flex items-center justify-between';
+                }
+            });
+
+            if (isCorrect) {
+                state.mcScore++;
+                markMastered(target.id);
+            } else {
+                addMistake(target.id);
+            }
+
+            const fb = document.getElementById('mc-feedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect
+                ? 'mt-5 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 fade-in'
+                : 'mt-5 p-4 rounded-2xl bg-rose-50/80 border border-rose-200 fade-in';
+
+            fb.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">${target.word}</span>
+                            <span class="text-xs text-slate-500">${target.kk} ${target.pos} ${target.zh}</span>
+                            <button onclick="speakWord('${target.example.replace(/'/g, "\\'")}')" class="text-xs px-2 py-0.5 rounded bg-white border border-slate-200 text-indigo-600 font-bold hover:bg-indigo-50">朗讀例句</button>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-800 mt-1.5">${target.example}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">${target.exampleZh}</p>
+                    </div>
+                    <button onclick="nextMcQuestion()" class="btn-press shrink-0 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs">
+                        下一題 (Enter) →
+                    </button>
+                </div>`;
+        }
+
+        function nextMcQuestion() {
+            state.mcIndex++;
+            state.mcAnswered = false;
+            renderMcQuestion();
+        }
+
+        // 鍵盤快捷鍵支援 (1-4 選項與 Enter 下一題)
+        document.addEventListener('keydown', (e) => {
+            if (state.activeTab === 'mc' && !document.getElementById('vocab-drawer').classList.contains('flex')) {
+                if (!state.mcAnswered && ['1', '2', '3', '4'].includes(e.key)) {
+                    const idx = parseInt(e.key, 10) - 1;
+                    if (document.getElementById(`mc-opt-${idx}`)) submitMcAnswer(idx);
+                } else if (state.mcAnswered && e.key === 'Enter') {
+                    nextMcQuestion();
+                }
+            }
+        });
+
+        // ============================================================
+        // 模組 2：單字填空題邏輯
+        // ============================================================
+        function setSpellMode(mode) {
+            state.spellMode = mode;
+            document.getElementById('spell-mode-cloze').className = mode === 'cloze'
+                ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            document.getElementById('spell-mode-zh2en').className = mode === 'zh2en'
+                ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            renderSpellQuestion();
+        }
+
+        function initSpellQuiz() {
+            const scope = document.getElementById('spell-scope').value;
+            let pool = [...VOCAB_DATA];
+            if (scope === 'star') pool = VOCAB_DATA.filter(v => v.star);
+            if (scope === 'mistakes') pool = VOCAB_DATA.filter(v => state.mistakes.includes(v.id));
+
+            if (pool.length === 0) {
+                document.getElementById('spell-card').innerHTML = `
+                    <div class="text-center py-10">
+                        <h3 class="text-lg font-extrabold text-slate-800">目前錯題本沒有單字可練習</h3>
+                        <p class="text-sm text-slate-500 mt-1 mb-4">請切換回「全部 46 詞」或「星號重點字」。</p>
+                        <button onclick="document.getElementById('spell-scope').value='all'; initSpellQuiz();" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">切換全部 46 詞</button>
+                    </div>`;
+                return;
+            }
+
+            state.spellQuestions = shuffle(pool);
+            state.spellIndex = 0;
+            state.spellHintCount = 0;
+            state.spellAnswered = false;
+            renderSpellQuestion();
+        }
+
+        function buildLetterMask(word, revealCount) {
+            let revealed = 0;
+            return word.split('').map((ch, idx) => {
+                if (ch === ' ' || ch === '.') return ch === ' ' ? '   ' : '.';
+                if (idx === 0 || idx === word.length - 1 || (ch === '.' && idx === word.length - 1)) return ch;
+                if (revealed < revealCount) {
+                    revealed++;
+                    return ch;
+                }
+                return '_';
+            }).join(' ');
+        }
+
+        function renderSpellQuestion() {
+            const card = document.getElementById('spell-card');
+            if (state.spellIndex >= state.spellQuestions.length) {
+                card.innerHTML = `
+                    <div class="text-center py-8 fade-in">
+                        <h3 class="text-2xl font-extrabold text-slate-900">單字拼寫練習完成！</h3>
+                        <p class="text-sm text-slate-500 mt-2 mb-6">你已經練習完本輪所有單字拼寫。</p>
+                        <button onclick="initSpellQuiz()" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">重新洗牌練習</button>
+                    </div>`;
+                return;
+            }
+
+            const t = state.spellQuestions[state.spellIndex];
+            const mask = buildLetterMask(t.word, state.spellHintCount);
+
+            const bodyPrompt = state.spellMode === 'cloze'
+                ? `
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-4">
+                        <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${t.cloze}</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-2">${t.exampleZh}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-sm mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">${t.pos} ${t.zh}</span>
+                        <span class="text-slate-400 font-mono text-xs">${t.kk}</span>
+                    </div>`
+                : `
+                    <div class="text-center py-4 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">${t.pos}</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">${t.zh}</h2>
+                        <p class="text-xs text-slate-400 font-mono mt-1">${t.kk}</p>
+                    </div>`;
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-4 pb-3 border-b border-slate-100">
+                    <span>第 ${state.spellIndex + 1} / ${state.spellQuestions.length} 題</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="speakWord('${t.word.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                            聽發音
+                        </button>
+                        <button onclick="revealSpellHint()" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                            提示一字母
+                        </button>
+                    </div>
+                </div>
+
+                ${bodyPrompt}
+
+                <div class="text-center mb-4">
+                    <span class="inline-block px-4 py-1.5 rounded-xl bg-slate-100 font-mono text-base sm:text-lg font-extrabold tracking-widest text-slate-700">${mask}</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 max-w-lg mx-auto">
+                    <input type="text" id="spell-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                        placeholder="請輸入英文單字或片語..."
+                        onkeydown="if(event.key==='Enter'){ state.spellAnswered ? nextSpellQuestion() : checkSpellAnswer(); }"
+                        class="flex-grow px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-emerald-500 outline-none text-center text-lg font-bold text-slate-900">
+                    <button id="spell-submit-btn" onclick="checkSpellAnswer()" class="btn-press px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xs transition">
+                        送出檢查
+                    </button>
+                </div>
+
+                <div id="spell-feedback" class="hidden mt-5 p-4 rounded-2xl border"></div>
+            `;
+
+            setTimeout(() => {
+                const inp = document.getElementById('spell-input');
+                if (inp) inp.focus();
+            }, 60);
+        }
+
+        function revealSpellHint() {
+            if (state.spellAnswered) return;
+            state.spellHintCount++;
+            renderSpellQuestion();
+        }
+
+        function normalizeText(str) {
+            return str.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSpellAnswer() {
+            if (state.spellAnswered) return;
+            const inp = document.getElementById('spell-input');
+            const userVal = inp.value;
+            if (!userVal.trim()) {
+                inp.classList.add('animate-shake');
+                setTimeout(() => inp.classList.remove('animate-shake'), 350);
+                return;
+            }
+
+            state.spellAnswered = true;
+            const t = state.spellQuestions[state.spellIndex];
+            const isCorrect = normalizeText(userVal) === normalizeText(t.word);
+
+            speakWord(t.word);
+
+            if (isCorrect) {
+                markMastered(t.id);
+                inp.className = 'flex-grow px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-center text-lg font-bold text-emerald-900';
+            } else {
+                addMistake(t.id);
+                inp.className = 'flex-grow px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-center text-lg font-bold text-rose-900 line-through';
+            }
+
+            const btn = document.getElementById('spell-submit-btn');
+            btn.textContent = '下一題 →';
+            btn.onclick = nextSpellQuestion;
+            btn.className = 'btn-press px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-xs transition';
+
+            const fb = document.getElementById('spell-feedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect
+                ? 'mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 fade-in'
+                : 'mt-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 fade-in';
+
+            fb.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                            ${isCorrect ? '✓ 拼寫完全正確！' : `✕ 拼寫有誤，正確答案為：`}
+                        </p>
+                        <p class="text-xl font-black text-slate-900 mt-0.5">${t.word} <span class="text-xs font-normal text-slate-500">${t.kk} ${t.pos} ${t.zh}</span></p>
+                        <p class="text-xs text-slate-600 mt-1">${t.example}</p>
+                    </div>
+                </div>`;
+        }
+
+        function nextSpellQuestion() {
+            state.spellIndex++;
+            state.spellHintCount = 0;
+            state.spellAnswered = false;
+            renderSpellQuestion();
+        }
+
+        // ============================================================
+        // 模組 3：片語與文法特訓邏輯
+        // ============================================================
+        function setPhraseSubMode(sub) {
+            state.phraseSubMode = sub;
+            document.getElementById('phrase-sub-scramble').className = sub === 'scramble'
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            document.getElementById('phrase-sub-grammar').className = sub === 'grammar'
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            renderPhraseView();
+        }
+
+        function renderPhraseView() {
+            if (state.phraseSubMode === 'scramble') {
+                initScrambleItem();
+            } else {
+                renderGrammarQuestion();
+            }
+        }
+
+        function initScrambleItem() {
+            const item = SCRAMBLE_DATA[state.scrambleIndex % SCRAMBLE_DATA.length];
+            state.scrambleSelected = [];
+            state.scramblePool = shuffle(item.words.map((w, i) => ({ id: i, text: w })));
+            state.scrambleAnswered = false;
+            renderScrambleBoard();
+        }
+
+        function renderScrambleBoard() {
+            const item = SCRAMBLE_DATA[state.scrambleIndex % SCRAMBLE_DATA.length];
+            document.getElementById('phrase-progress-text').textContent = `句子重組：第 ${(state.scrambleIndex % SCRAMBLE_DATA.length) + 1} / ${SCRAMBLE_DATA.length} 題`;
+
+            const selectedHTML = state.scrambleSelected.length === 0
+                ? '<span class="text-slate-400 text-xs font-semibold">請依序點擊下方單字積木拼出完整句子...</span>'
+                : state.scrambleSelected.map((chip, idx) => `
+                    <button onclick="removeScrambleChip(${idx})" class="btn-press px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-xs hover:bg-indigo-700 transition">
+                        ${chip.text}
+                    </button>`).join('');
+
+            const poolHTML = state.scramblePool.map(chip => {
+                const isUsed = state.scrambleSelected.some(s => s.id === chip.id);
+                return `
+                    <button onclick="pickScrambleChip(${chip.id})" ${isUsed ? 'disabled' : ''}
+                        class="btn-press px-3.5 py-2 rounded-xl border-2 font-bold text-sm transition ${isUsed ? 'border-slate-100 bg-slate-100 text-slate-300 cursor-not-allowed' : 'border-slate-200 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50'}">
+                        ${chip.text}
+                    </button>`;
+            }).join('');
+
+            document.getElementById('phrase-card').innerHTML = `
+                <div class="mb-4">
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">中文提示</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">${item.zh}</h3>
+                </div>
+
+                <!-- 拼句作答區 -->
+                <div id="scramble-answer-zone" class="min-h-[76px] p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-2 mb-4">
+                    ${selectedHTML}
+                </div>
+
+                <!-- 單字積木池 -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    ${poolHTML}
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                    <button onclick="initScrambleItem()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">清空重拼</button>
+                    <button onclick="checkScrambleAnswer()" class="btn-press px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs">檢查句子</button>
+                </div>
+
+                <div id="scramble-feedback" class="hidden mt-4 p-4 rounded-2xl border"></div>
+            `;
+        }
+
+        function pickScrambleChip(chipId) {
+            if (state.scrambleAnswered) return;
+            const chip = state.scramblePool.find(c => c.id === chipId);
+            if (chip && !state.scrambleSelected.some(s => s.id === chipId)) {
+                state.scrambleSelected.push(chip);
+                renderScrambleBoard();
+            }
+        }
+
+        function removeScrambleChip(idx) {
+            if (state.scrambleAnswered) return;
+            state.scrambleSelected.splice(idx, 1);
+            renderScrambleBoard();
+        }
+
+        function checkScrambleAnswer() {
+            const item = SCRAMBLE_DATA[state.scrambleIndex % SCRAMBLE_DATA.length];
+            const userSentence = state.scrambleSelected.map(c => c.text).join(' ');
+            const isCorrect = userSentence === item.en;
+
+            const fb = document.getElementById('scramble-feedback');
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.scrambleAnswered = true;
+                speakWord(item.en);
+                fb.className = 'mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 fade-in flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                fb.innerHTML = `
+                    <div>
+                        <p class="text-xs font-bold text-emerald-700">✓ 句子完全正確！</p>
+                        <p class="text-base font-extrabold text-slate-900 mt-0.5">${item.en}</p>
+                    </div>
+                    <button onclick="state.scrambleIndex++; initScrambleItem();" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">下一題 →</button>`;
+            } else {
+                fb.className = 'mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-200 fade-in';
+                fb.innerHTML = `
+                    <p class="text-xs font-bold text-rose-700">✕ 順序還差一點點喔！</p>
+                    <p class="text-xs text-slate-600 mt-1">參考正解：<strong class="text-slate-900">${item.en}</strong></p>`;
+            }
+        }
+
+        function renderGrammarQuestion() {
+            const idx = state.grammarIndex % GRAMMAR_DATA.length;
+            const item = GRAMMAR_DATA[idx];
+            state.grammarAnswered = false;
+            document.getElementById('phrase-progress-text').textContent = `解析測驗：第 ${idx + 1} / ${GRAMMAR_DATA.length} 題`;
+
+            const optsHTML = item.options.map((opt, i) => `
+                <button id="gram-opt-${i}" onclick="checkGrammarAnswer(${i})"
+                    class="btn-press w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 font-bold text-sm text-slate-800 transition flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-extrabold">${String.fromCharCode(65 + i)}</span>
+                    <span>${opt}</span>
+                </button>`).join('');
+
+            document.getElementById('phrase-card').innerHTML = `
+                <div class="mb-5">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">課本字彙解析 & 情境選擇</span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-3 leading-relaxed">${item.q}</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${optsHTML}
+                </div>
+                <div id="grammar-feedback" class="hidden mt-5 p-4 rounded-2xl border"></div>
+            `;
+        }
+
+        function checkGrammarAnswer(chosenIdx) {
+            if (state.grammarAnswered) return;
+            state.grammarAnswered = true;
+            const idx = state.grammarIndex % GRAMMAR_DATA.length;
+            const item = GRAMMAR_DATA[idx];
+            const isCorrect = chosenIdx === item.ans;
+
+            item.options.forEach((_, i) => {
+                const btn = document.getElementById(`gram-opt-${i}`);
+                btn.disabled = true;
+                if (i === item.ans) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm text-emerald-900 flex items-center gap-3';
+                } else if (i === chosenIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-bold text-sm text-rose-900 flex items-center gap-3 animate-shake';
+                } else {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-slate-100 opacity-50 font-bold text-sm flex items-center gap-3';
+                }
+            });
+
+            const fb = document.getElementById('grammar-feedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect
+                ? 'mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 fade-in'
+                : 'mt-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 fade-in';
+
+            fb.innerHTML = `
+                <p class="text-xs font-extrabold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} mb-1">${isCorrect ? '✓ 答對了！' : '✕ 答錯囉！'}</p>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.explain}</p>
+                <div class="mt-3 text-right">
+                    <button onclick="state.grammarIndex++; renderGrammarQuestion();" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">下一題 →</button>
+                </div>`;
+        }
+
+        // ============================================================
+        // 模組 4：配對挑戰邏輯 (雙欄消消樂 & 翻牌記憶)
+        // ============================================================
+        function setMatchMode(mode) {
+            state.matchMode = mode;
+            document.getElementById('match-mode-connect').className = mode === 'connect'
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            document.getElementById('match-mode-memory').className = mode === 'memory'
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            initMatchGame();
+        }
+
+        function startMatchTimer() {
+            clearInterval(state.matchTimer);
+            state.matchSeconds = 0;
+            updateMatchTimerUI();
+            state.matchTimer = setInterval(() => {
+                state.matchSeconds++;
+                updateMatchTimerUI();
+            }, 1000);
+        }
+
+        function updateMatchTimerUI() {
+            const m = String(Math.floor(state.matchSeconds / 60)).padStart(2, '0');
+            const s = String(state.matchSeconds % 60).padStart(2, '0');
+            document.getElementById('match-timer').textContent = `${m}:${s}`;
+            document.getElementById('match-combo').textContent = state.matchCombo;
+        }
+
+        function initMatchGame() {
+            state.matchCombo = 0;
+            state.selectedLeft = null;
+            state.selectedRight = null;
+            state.matchedIds = [];
+            startMatchTimer();
+
+            const pairCount = 6;
+            const chosen = shuffle(VOCAB_DATA).slice(0, pairCount);
+
+            if (state.matchMode === 'connect') {
+                const leftList = shuffle(chosen);
+                const rightList = shuffle(chosen);
+                renderConnectBoard(leftList, rightList);
+            } else {
+                const cards = [];
+                chosen.forEach(item => {
+                    cards.push({ uid: `en-${item.id}`, id: item.id, type: 'en', text: item.word, sub: item.kk });
+                    cards.push({ uid: `zh-${item.id}`, id: item.id, type: 'zh', text: item.zh, sub: item.pos });
+                });
+                state.memoryCards = shuffle(cards);
+                state.memoryFlipped = [];
+                state.memoryLock = false;
+                renderMemoryBoard();
+            }
+        }
+
+        // a) 雙欄連線消消樂
+        function renderConnectBoard(leftList, rightList) {
+            state.connectLeft = leftList;
+            state.connectRight = rightList;
+            drawConnectDOM();
+        }
+
+        function drawConnectDOM() {
+            const stage = document.getElementById('match-stage');
+            if (state.matchedIds.length === state.connectLeft.length) {
+                clearInterval(state.matchTimer);
+                stage.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm fade-in">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-3xl font-black">★</div>
+                        <h3 class="text-2xl font-black text-slate-900">全數配對成功！</h3>
+                        <p class="text-sm text-slate-500 mt-1">耗時 <strong class="text-indigo-600">${document.getElementById('match-timer').textContent}</strong>，最高連擊 <strong class="text-amber-600">${state.matchCombo}</strong> 次</p>
+                        <button onclick="initMatchGame()" class="btn-press mt-6 px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">再玩一局</button>
+                    </div>`;
+                return;
+            }
+
+            const leftHTML = state.connectLeft.map(item => {
+                const done = state.matchedIds.includes(item.id);
+                const active = state.selectedLeft === item.id;
+                return `
+                    <button id="conn-l-${item.id}" onclick="selectConnect('left', ${item.id})" ${done ? 'disabled' : ''}
+                        class="btn-press w-full p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${done ? 'border-emerald-200 bg-emerald-50/50 text-emerald-600 opacity-40' : active ? 'border-indigo-600 bg-indigo-50 text-indigo-900 shadow-xs' : 'border-slate-200 bg-white hover:border-indigo-300 text-slate-800'}">
+                        <div>
+                            <div class="font-extrabold text-base">${item.word}</div>
+                            <div class="text-xs text-slate-400 font-mono">${item.kk}</div>
+                        </div>
+                        <span class="text-xs font-bold text-indigo-500">🔊</span>
+                    </button>`;
+            }).join('');
+
+            const rightHTML = state.connectRight.map(item => {
+                const done = state.matchedIds.includes(item.id);
+                const active = state.selectedRight === item.id;
+                return `
+                    <button id="conn-r-${item.id}" onclick="selectConnect('right', ${item.id})" ${done ? 'disabled' : ''}
+                        class="btn-press w-full p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${done ? 'border-emerald-200 bg-emerald-50/50 text-emerald-600 opacity-40' : active ? 'border-indigo-600 bg-indigo-50 text-indigo-900 shadow-xs' : 'border-slate-200 bg-white hover:border-indigo-300 text-slate-800'}">
+                        <span class="font-bold text-sm sm:text-base">${item.pos} ${item.zh}</span>
+                    </button>`;
+            }).join('');
+
+            stage.innerHTML = `
+                <div class="grid grid-cols-2 gap-3 sm:gap-6">
+                    <div class="space-y-2.5">${leftHTML}</div>
+                    <div class="space-y-2.5">${rightHTML}</div>
+                </div>`;
+        }
+
+        function selectConnect(side, id) {
+            if (side === 'left') {
+                state.selectedLeft = id;
+                const item = VOCAB_DATA.find(v => v.id === id);
+                if (item) speakWord(item.word);
+            } else {
+                state.selectedRight = id;
+            }
+
+            if (state.selectedLeft && state.selectedRight) {
+                if (state.selectedLeft === state.selectedRight) {
+                    state.matchedIds.push(state.selectedLeft);
+                    markMastered(state.selectedLeft);
+                    state.matchCombo++;
+                    state.selectedLeft = null;
+                    state.selectedRight = null;
+                    updateMatchTimerUI();
+                    drawConnectDOM();
+                } else {
+                    const lBtn = document.getElementById(`conn-l-${state.selectedLeft}`);
+                    const rBtn = document.getElementById(`conn-r-${state.selectedRight}`);
+                    if (lBtn) lBtn.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
+                    if (rBtn) rBtn.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
+                    state.matchCombo = 0;
+                    updateMatchTimerUI();
+                    setTimeout(() => {
+                        state.selectedLeft = null;
+                        state.selectedRight = null;
+                        drawConnectDOM();
+                    }, 380);
+                }
+            } else {
+                drawConnectDOM();
+            }
+        }
+
+        // b) 翻牌記憶配對 (4x3)
+        function renderMemoryBoard() {
+            const stage = document.getElementById('match-stage');
+            if (state.matchedIds.length === 6) {
+                clearInterval(state.matchTimer);
+                stage.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm fade-in">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-3xl font-black">★</div>
+                        <h3 class="text-2xl font-black text-slate-900">翻牌記憶挑戰成功！</h3>
+                        <p class="text-sm text-slate-500 mt-1">總耗時 <strong class="text-indigo-600">${document.getElementById('match-timer').textContent}</strong></p>
+                        <button onclick="initMatchGame()" class="btn-press mt-6 px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">再挑戰一局</button>
+                    </div>`;
+                return;
+            }
+
+            const cardsHTML = state.memoryCards.map((c, idx) => {
+                const isMatched = state.matchedIds.includes(c.id);
+                const isFlipped = isMatched || state.memoryFlipped.includes(idx);
+                return `
+                    <button onclick="flipMemoryCard(${idx})" ${isFlipped ? 'disabled' : ''}
+                        class="btn-press h-24 sm:h-28 rounded-2xl border-2 p-3 flex flex-col items-center justify-center text-center transition ${isMatched ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : isFlipped ? 'border-indigo-500 bg-white text-slate-900 shadow-sm' : 'border-slate-200 bg-gradient-to-br from-indigo-600 to-sky-600 text-white hover:opacity-95'}">
+                        ${isFlipped
+                            ? `<span class="font-extrabold text-sm sm:text-base leading-tight">${c.text}</span><span class="text-[11px] text-slate-400 mt-1">${c.sub}</span>`
+                            : `<span class="text-xl font-black opacity-40">?</span>`}
+                    </button>`;
+            }).join('');
+
+            stage.innerHTML = `<div class="grid grid-cols-3 sm:grid-cols-4 gap-3">${cardsHTML}</div>`;
+        }
+
+        function flipMemoryCard(idx) {
+            if (state.memoryLock || state.memoryFlipped.includes(idx)) return;
+            const card = state.memoryCards[idx];
+            if (card.type === 'en') speakWord(card.text);
+
+            state.memoryFlipped.push(idx);
+            renderMemoryBoard();
+
+            if (state.memoryFlipped.length === 2) {
+                state.memoryLock = true;
+                const [i1, i2] = state.memoryFlipped;
+                const c1 = state.memoryCards[i1];
+                const c2 = state.memoryCards[i2];
+
+                if (c1.id === c2.id) {
+                    state.matchedIds.push(c1.id);
+                    markMastered(c1.id);
+                    state.matchCombo++;
+                    updateMatchTimerUI();
+                    setTimeout(() => {
+                        state.memoryFlipped = [];
+                        state.memoryLock = false;
+                        renderMemoryBoard();
+                    }, 350);
+                } else {
+                    state.matchCombo = 0;
+                    updateMatchTimerUI();
+                    setTimeout(() => {
+                        state.memoryFlipped = [];
+                        state.memoryLock = false;
+                        renderMemoryBoard();
+                    }, 750);
+                }
+            }
+        }
+
+        // ============================================================
+        // 模組 5：46字總覽、課本解析與錯題本抽屜
+        // ============================================================
+        function openDrawer(filter = 'all') {
+            document.getElementById('vocab-drawer').classList.remove('hidden');
+            document.getElementById('vocab-drawer').classList.add('flex');
+            setDrawerFilter(filter);
+        }
+
+        function closeDrawer() {
+            document.getElementById('vocab-drawer').classList.add('hidden');
+            document.getElementById('vocab-drawer').classList.remove('flex');
+        }
+
+        function setDrawerFilter(filter) {
+            state.drawerFilter = filter;
+            ['all', 'star', 'mistakes', 'notes'].forEach(f => {
+                const btn = document.getElementById(`df-${f}`);
+                if (!btn) return;
+                if (f === filter) {
+                    btn.className = f === 'mistakes'
+                        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white'
+                        : f === 'notes'
+                        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-white'
+                        : 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white';
+                } else {
+                    btn.className = f === 'mistakes'
+                        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-rose-600 hover:bg-rose-50'
+                        : f === 'notes'
+                        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
+                        : 'px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
+                }
+            });
+            renderDrawerList();
+        }
+
+        function renderDrawerList() {
+            const container = document.getElementById('drawer-content');
+            updateHeaderStats();
+
+            if (state.drawerFilter === 'notes') {
+                container.innerHTML = `
+                    <div class="space-y-4 fade-in">
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                            <h3 class="font-extrabold text-indigo-950 text-base mb-2">【發音研究所】本單元須注意之發音</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                                <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                                    <div class="font-extrabold text-slate-900">strai<span class="text-rose-600 underline">gh</span>t</div>
+                                    <div class="text-xs text-slate-500 mt-1">gh → 不發音</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                                    <div class="font-extrabold text-slate-900">s<span class="text-rose-600 underline">u</span>permarket</div>
+                                    <div class="text-xs text-slate-500 mt-1">u → [u]</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                                    <div class="font-extrabold text-slate-900">ba<span class="text-rose-600 underline">nk</span></div>
+                                    <div class="text-xs text-slate-500 mt-1">nk → [ŋk]</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                                    <div class="font-extrabold text-slate-900">p<span class="text-rose-600 underline">oo</span>l</div>
+                                    <div class="text-xs text-slate-500 mt-1">oo → [u]</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <h3 class="font-extrabold text-amber-950 text-base">【課本字彙解析重點整理】</h3>
+                            <p><strong>(1) metro 捷運 / 地鐵：</strong>metro 是指城市軌道交通系統，在很多國家是指「地鐵」，在臺灣就是指「捷運」。</p>
+                            <p><strong>(2) motorcycle 與 scooter 比較：</strong>兩者中文都翻成「機車」，但 <code class="bg-white px-1.5 py-0.5 rounded font-bold text-amber-900">motorcycle</code> 指的是重型機車，而 <code class="bg-white px-1.5 py-0.5 rounded font-bold text-amber-900">scooter</code> 則是指較小型、且行駛時駕駛會將雙腿置於前方的速克達機車。</p>
+                            <p><strong>(3) 「by + 交通工具」表「搭乘…」：</strong>如 <code class="bg-white px-1.5 py-0.5 rounded font-bold">by taxi</code>（搭計程車）、<code class="bg-white px-1.5 py-0.5 rounded font-bold">by ship</code>（坐輪船）。注意交通工具前不可加 a/an/the。<br>例：They usually go to the hospital by metro.</p>
+                            <p><strong>(4) 「動詞 + a(n)/the + 交通工具」：</strong>也可用動詞表達搭乘，如 take a bus、ride a scooter。<br>例：My brother rides a scooter to work every day.</p>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            const q = (document.getElementById('drawer-search').value || '').toLowerCase().trim();
+            let list = [...VOCAB_DATA];
+            if (state.drawerFilter === 'star') list = list.filter(v => v.star);
+            if (state.drawerFilter === 'mistakes') list = list.filter(v => state.mistakes.includes(v.id));
+            if (q) {
+                list = list.filter(v =>
+                    v.word.toLowerCase().includes(q) ||
+                    v.zh.includes(q) ||
+                    String(v.id) === q
+                );
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-sm text-slate-400">找不到符合條件的單字</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(v => {
+                const isMistake = state.mistakes.includes(v.id);
+                const isMastered = state.mastered.includes(v.id);
+                return `
+                    <div class="p-3.5 rounded-2xl border ${isMistake ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-white'} hover:border-indigo-300 transition">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-bold text-slate-400">#${v.id}</span>
+                                    ${v.star ? '<span class="text-amber-500 font-black text-sm">*</span>' : ''}
+                                    <span class="font-extrabold text-base text-slate-900">${v.word}</span>
+                                    <span class="text-xs font-mono text-slate-400">${v.kk}</span>
+                                    <span class="text-xs font-bold text-indigo-600">${v.pos}</span>
+                                    <span class="text-sm font-bold text-slate-800">${v.zh}</span>
+                                    ${isMastered ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">已精熟</span>' : ''}
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1.5">${v.example}</p>
+                                <p class="text-[11px] text-slate-400">${v.exampleZh}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="speakWord('${v.word.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition" title="聽單字發音">
+                                    🔊
+                                </button>
+                                <button onclick="toggleMistake(${v.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${isMistake ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-rose-50 hover:text-rose-600'}">
+                                    ${isMistake ? '錯題✓' : '+錯題'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function resetProgressData() {
+            state.mastered = [];
+            state.mistakes = [];
+            saveState();
+            renderDrawerList();
+            showToast('已重設所有精熟與錯題紀錄', 'slate');
+        }
+
+        // 網頁載入初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHeaderStats();
+            initMcQuiz();
+        });
+    </script>
+</body>
+</html>
